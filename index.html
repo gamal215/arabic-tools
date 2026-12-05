@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات عربية — مكتبات صغيرة للنص العربي</title>
+<meta name="description" content="مكتبات عربية صغيرة بلا اعتماديات: تجريد، تفقيط، بيت، عروض، ميزان، غربال، ترتيب، مفردات، اتجاه.">
+<style>
+:root{--ink:#2b2118;--paper:#fdf9ee;--line:#e3d8bd;--green:#2e7d5b;--gold:#b8860b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Tahoma,'Segoe UI',Arial,sans-serif;line-height:1.75;padding:28px 18px 60px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:30px;line-height:1.3;margin-bottom:6px}
+.sub{color:#6b5a45;font-size:15px;margin-bottom:22px}
+.demo{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 22px}
+.demo h2{font-size:16px;color:var(--gold);margin-bottom:8px}
+.demo input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fffdf7;color:inherit}
+.out{margin-top:8px;background:#f6f1e2;border-radius:10px;padding:8px 10px;font-size:15px;min-height:38px;word-break:break-word}
+.hint{color:#7d6b55;font-size:12px;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:8px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{font-size:17px;margin-bottom:2px}
+.card h3 a{color:var(--green);text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card .en{color:#8a7a63;font-size:12px;letter-spacing:.5px;margin-bottom:6px}
+.card p{font-size:14px;color:#4a3d2e}
+footer{margin-top:34px;color:#8a7a63;font-size:13px;text-align:center;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>أدوات عربية</h1>
+<p class="sub">مكتبات صغيرة بلا اعتماديات، لمشاكل يلقاها كل مطوّر عربي في مشروع عادي. كل واحدة على GitHub، وبلا حساب ولا npm: سطر واحد من jsDelivr ويشتغل.</p>
+
+<section class="demo">
+  <h2>اتجاه — النص العربي المخلوط</h2>
+  <input id="in-bidi" value="اتصل على +201090201513 الآن" aria-label="نص للاختبار">
+  <div class="out" id="out-bidi">…</div>
+  <p class="hint">المقطع اللاتيني يُحصر بين U+2068 وU+2069 فلا يقفز الرقم ولا تنعكس الأقواس.</p>
+</section>
+
+<section class="demo">
+  <h2>مفردات — تجريد الكلمة</h2>
+  <input id="in-stem" value="وبكتابها" aria-label="كلمة للاختبار">
+  <div class="out" id="out-stem">…</div>
+  <p class="hint">ينزل أداة التعريف واللواحق وضمائر اللاحقة، ويتوقّف قبل أن يأكل الجذر.</p>
+</section>
+
+<section class="demo">
+  <h2>تفقيط — الرقم كلامًا</h2>
+  <input id="in-num" value="1234.75" inputmode="decimal" aria-label="رقم للاختبار">
+  <div class="out" id="out-num">…</div>
+  <p class="hint">بالصيغة العربية الصحيحة للعدد وللمعدود، وبالجنيه والقرش.</p>
+</section>
+
+<div class="cards" id="cards"></div>
+
+<footer>© جمال أيمن · 2026 — MIT</footer>
+</main>
+
+<script type="module">
+const TOOLS = [
+  ['تجريد','tajreed','تطبيع النص العربي والبحث فيه: تشكيل، تطويل، همزات، أرقام.','https://github.com/gamal215/tajreed'],
+  ['تفقيط','tafqeet','رقم إلى كلمات بجنس المعدود ومفرده ومثناه، وللعملات.','https://github.com/gamal215/tafqeet'],
+  ['بيت','bayt','تنسيق الشعر العربي: صدر وعجز على محور واحد، وبلا قصّ للتشكيل.','https://github.com/gamal215/bayt'],
+  ['عروض','arud','كشف البحر من البيت، مع تفعيلات المتون لا مجرد تقدير.','https://github.com/gamal215/arud'],
+  ['ميزان','mizan','فحص النص الديني: بيت شعر، حديث، ونسبة.','https://github.com/gamal215/mizan'],
+  ['غربال','ghirbal','تطبيع وبحث مع مواضع المطابقة الدقيقة للتظليل.','https://github.com/gamal215/ghirbal'],
+  ['ترتيب','tarteeb','ترتيب عربي: الأبجدي وترتيب المعجم، وبترتيب تختاره أنت.','https://github.com/gamal215/tarteeb'],
+  ['مفردات','mufradat','تجريد خفيف للكلمة حتى يتساوى الكتاب وكتابها في البحث.','https://github.com/gamal215/mufradat'],
+  ['اتجاه','ittijah','حصر المقاطع اللاتينية داخل العربي فلا تنقلب الأرقام والأقواس.','https://github.com/gamal215/ittijah'],
+];
+const cards = document.getElementById('cards');
+cards.innerHTML = TOOLS.map(function (t) {
+  return '<div class="card"><h3><a href="' + t[3] + '">' + t[0] + '</a></h3><div class="en">' + t[1] + '</div><p>' + t[2] + '</p></div>';
+}).join('');
+
+const CDN = (repo, file) => 'https://cdn.jsdelivr.net/gh/gamal215/' + repo + '@main/' + file;
+const show = (id, text) => { document.getElementById(id).textContent = text; };
+
+(async () => {
+  try {
+    const ittijah = await import(CDN('ittijah','src/index.mjs'));
+    const input = document.getElementById('in-bidi');
+    const run = () => {
+      const v = input.value;
+      const out = ittijah.bidi(v);
+      const marked = out.replace(/\u2068/g, '⟦').replace(/\u2069/g, '⟧');
+      show('out-bidi', out === v ? marked + '   (لا يحتاج حصرًا)' : marked);
+    };
+    input.addEventListener('input', run); run();
+  } catch (e) { show('out-bidi', 'تعذّر تحميل المكتبة الآن.'); }
+
+  try {
+    const mufradat = await import(CDN('mufradat','src/index.mjs'));
+    const input = document.getElementById('in-stem');
+    const run = () => {
+      const w = input.value.trim();
+      if (!w) { show('out-stem', '…'); return; }
+      const s = mufradat.stem(w);
+      show('out-stem', s === w ? s + '   (كما هي)' : s + '   ← من ' + w);
+    };
+    input.addEventListener('input', run); run();
+  } catch (e) { show('out-stem', 'تعذّر تحميل المكتبة الآن.'); }
+
+  try {
+    const tafqeet = (await import(CDN('tafqeet','dist/tafqeet.esm.js'))).tafqeet;
+    const input = document.getElementById('in-num');
+    const run = () => {
+      const n = parseFloat(input.value.replace(/[^\d.]/g, ''));
+      if (!isFinite(n)) { show('out-num', '…'); return; }
+      try { show('out-num', tafqeet(n, { currency: 'EGP' })); } catch (e) { show('out-num', 'رقم غير مدعوم'); }
+    };
+    input.addEventListener('input', run); run();
+  } catch (e) { show('out-num', 'تعذّر تحميل المكتبة الآن.'); }
+})();
+</script>
+</body>
+</html>
